@@ -3,12 +3,12 @@ kind: PersistentVolumeClaim
 
 metadata:
   name: grafana-data
-  namespace: 
-  
+  namespace: observabilidade
+
 spec:
   accessModes:
     - ReadWriteOnce
     
   resources:
     requests:
-      storage: 5Gi
+      storage: 2Gi
