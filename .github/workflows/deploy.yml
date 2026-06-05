@@ -10,9 +10,18 @@ jobs:
     runs-on: self-hosted
 
     steps:
-      - uses: actions/checkout@v6
+      - name: Checkout
+        uses: actions/checkout@v6
 
-      - name: Deploy Namespace
+      - name: Deploy Observabilidade
         run: |
           export KUBECONFIG=/home/github-runner/.kube/config
+
           kubectl apply -f namespace.yaml
+
+          kubectl apply -f prometheus/configmap.yaml
+          kubectl apply -f prometheus/pvc.yaml
+          kubectl apply -f prometheus/deployment.yaml
+          kubectl apply -f prometheus/service.yaml
+
+          kubectl rollout status deployment/prometheus -n observabilidade --timeout=120s
