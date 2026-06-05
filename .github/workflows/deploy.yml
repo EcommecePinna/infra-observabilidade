@@ -36,7 +36,11 @@ jobs:
 
           kubectl rollout status deployment/prometheus -n observabilidade --timeout=300s
 
-          curl -sf http://prometheus.observabilidade.svc.cluster.local:9090/-/ready
+          for i in {1..10}; do
+            curl -sf http://prometheus:9090/-/ready && break
+            echo "waiting prometheus..."
+            sleep 5
+          done
 
       # 3. Deploy Grafana depois
       - name: Deploy Grafana
