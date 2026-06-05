@@ -1,4 +1,4 @@
-name: Deploy Observabilidade
+name: Deploy Observabilidade Stack
 
 on:
   push:
@@ -13,15 +13,44 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
-      - name: Deploy Observabilidade
+      # 1. Ensure Namespace
+      - name: Ensure Namespace
         run: |
+          set -e
           export KUBECONFIG=/home/github-runner/.kube/config
 
-          kubectl apply -f namespace.yaml
+          kubectl get ns observabilidade || kubectl apply -f namespace.yaml
+
+      # 2. Deploy Prometheus primeiro (dependência base)
+      - name: Deploy Prometheus
+        run: |
+          set -e
+          export KUBECONFIG=/home/github-runner/.kube/config
+
+          kubectl apply --dry-run=client -f prometheus/
 
           kubectl apply -f prometheus/configmap.yaml
           kubectl apply -f prometheus/pvc.yaml
           kubectl apply -f prometheus/deployment.yaml
           kubectl apply -f prometheus/service.yaml
 
-          kubectl rollout status deployment/prometheus -n observabilidade --timeout=120s
+          kubectl rollout status deployment/prometheus -n observabilidade --timeout=300s
+
+          curl -sf http://prometheus.observabilidade.svc.cluster.local:9090/-/ready
+
+      # 3. Deploy Grafana depois
+      - name: Deploy Grafana
+        run: |
+          set -e
+          export KUBECONFIG=/home/github-runner/.kube/config
+
+          kubectl apply --dry-run=client -f grafana/
+          
+          kubectl apply -f grafana/configmap.yaml
+          kubectl apply -f grafana/pvc.yaml
+          kubectl apply -f grafana/deployment.yaml
+          kubectl apply -f grafana/service.yaml
+
+          kubectl rollout status deployment/grafana -n observabilidade --timeout=300s
+
+          curl -sf http://grafana:3000/api/health
