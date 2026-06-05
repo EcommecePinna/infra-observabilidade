@@ -57,4 +57,10 @@ jobs:
 
           kubectl rollout status deployment/grafana -n observabilidade --timeout=300s
 
-          curl -sf http://grafana:3000/api/health
+          for i in {1..10}; do
+            curl -sf http://grafana:3000/api/health && exit 0
+            echo "waiting grafana..."
+            sleep 5
+          done
+
+          exit 1
