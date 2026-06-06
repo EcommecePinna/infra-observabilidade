@@ -48,5 +48,6 @@ jobs:
           kubectl apply -f grafana/pvc.yaml
           kubectl apply -f grafana/deployment.yaml
           kubectl apply -f grafana/service.yaml
+          kubectl apply -f grafana/ingress.yaml
 
           kubectl rollout status deployment/grafana -n observabilidade --timeout=300s
