@@ -12,7 +12,12 @@ data:
 
     common:
       path_prefix: /loki
+
       replication_factor: 1
+
+      ring:
+        kvstore:
+          store: inmemory
 
       storage:
         filesystem:
@@ -35,3 +40,15 @@ data:
 
     limits_config:
       retention_period: 168h
+
+    ruler:
+      storage:
+        type: local
+        local:
+          directory: /loki/rules
+
+      ring:
+        kvstore:
+          store: inmemory
+
+      rule_path: /loki/rules-temp
