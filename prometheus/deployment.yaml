@@ -18,6 +18,11 @@ spec:
       containers:
         - name: prometheus
           image: prom/prometheus:v3.5.0
+          args:
+            - "--config.file=/etc/prometheus/prometheus.yml"
+            - "--storage.tsdb.path=/prometheus"
+            - "--storage.tsdb.retention.time=30d"
+            - "--storage.tsdb.retention.size=4GiB"
           ports:
             - containerPort: 9090
           volumeMounts:
