@@ -20,7 +20,7 @@ spec:
       containers:
         - name: promtail
 
-          image: grafana/promtail:3.0.0
+          image: grafana/promtail:3.7.2
 
           args:
             - -config.file=/etc/promtail/promtail.yaml
