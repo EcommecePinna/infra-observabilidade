@@ -1,0 +1,28 @@
+name: Deploy Node Exporter
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'node-exporter/**'
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Copy install script to /opt/node-exporter
+        run: |
+          set -e
+          cp node-exporter/install-node-exporter.sh /opt/node-exporter/install-node-exporter.sh
+          chmod +x /opt/node-exporter/install-node-exporter.sh
+
+      - name: Done
+        run: |
+          echo "Script disponivel em /opt/node-exporter/install-node-exporter.sh"
+          echo "Para instalar/atualizar o Node Exporter, rode no VPS:"
+          echo "  sudo /opt/node-exporter/install-node-exporter.sh"
