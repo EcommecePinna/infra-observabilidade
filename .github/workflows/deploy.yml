@@ -35,7 +35,8 @@ jobs:
           kubectl apply -f prometheus/deployment.yaml
           kubectl apply -f prometheus/service.yaml
 
-          kubectl rollout status deployment/prometheus -n observabilidade --timeout=300s
+          sleep 10
+          kubectl rollout status deployment/prometheus -n observabilidade --timeout=600s
 
       # 3. Deploy Grafana depois
       - name: Deploy Grafana
@@ -51,4 +52,5 @@ jobs:
           kubectl apply -f grafana/service.yaml
           kubectl apply -f grafana/ingress.yaml
 
-          kubectl rollout status deployment/grafana -n observabilidade --timeout=300s
+          sleep 10
+          kubectl rollout status deployment/grafana -n observabilidade --timeout=600s
