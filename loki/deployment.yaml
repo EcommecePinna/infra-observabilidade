@@ -6,6 +6,9 @@ metadata:
 spec:
   replicas: 1
 
+  strategy:
+    type: Recreate
+
   selector:
     matchLabels:
       app: loki
@@ -18,11 +21,10 @@ spec:
     spec:
       containers:
         - name: loki
-
-          image: grafana/loki:3.5.5
+          image: grafana/loki:3.7.2
 
           args:
-            - -config.file=/etc/loki/loki.yaml
+            - "-config.file=/etc/loki/loki.yaml"
 
           ports:
             - containerPort: 3100

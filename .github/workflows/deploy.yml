@@ -38,7 +38,23 @@ jobs:
           sleep 10
           kubectl rollout status deployment/prometheus -n observabilidade --timeout=600s
 
-      # 3. Deploy Grafana depois
+      # 3. Deploy Loki
+      - name: Deploy Loki
+        run: |
+          set -e
+          export KUBECONFIG=/home/github-runner/.kube/config
+
+          kubectl apply --dry-run=client -f loki/
+
+          kubectl apply -f loki/configmap.yaml
+          kubectl apply -f loki/pvc.yaml
+          kubectl apply -f loki/deployment.yaml
+          kubectl apply -f loki/service.yaml
+
+          sleep 10
+          kubectl rollout status deployment/loki -n observabilidade --timeout=600s
+
+      # 4. Deploy Grafana depois
       - name: Deploy Grafana
         run: |
           set -e
