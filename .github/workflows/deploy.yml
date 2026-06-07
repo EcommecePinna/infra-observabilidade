@@ -54,7 +54,22 @@ jobs:
           sleep 10
           kubectl rollout status deployment/loki -n observabilidade --timeout=600s
 
-      # 4. Deploy Grafana depois
+      # 5. Deploy Promtail
+      - name: Deploy Promtail
+        run: |
+          set -e
+          export KUBECONFIG=/home/github-runner/.kube/config
+
+          kubectl apply -f promtail/serviceaccount.yaml
+          kubectl apply -f promtail/clusterrole.yaml
+          kubectl apply -f promtail/clusterrolebinding.yaml
+          kubectl apply -f promtail/configmap.yaml
+          kubectl apply -f promtail/daemonset.yaml
+
+          sleep 10
+          kubectl rollout status daemonset/promtail -n observabilidade --timeout=600s
+
+      # 6. Deploy Grafana depois
       - name: Deploy Grafana
         run: |
           set -e
