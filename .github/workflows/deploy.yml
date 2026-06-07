@@ -66,9 +66,11 @@ jobs:
           kubectl apply -f promtail/configmap.yaml
           kubectl apply -f promtail/daemonset.yaml
 
+          kubectl rollout restart daemonset/promtail -n observabilidade
+          
           sleep 10
           kubectl rollout status daemonset/promtail -n observabilidade --timeout=600s
-
+          
       # 6. Deploy Grafana depois
       - name: Deploy Grafana
         run: |
