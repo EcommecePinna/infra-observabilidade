@@ -26,6 +26,9 @@ data:
           - cri: {}
 
         relabel_configs:
+          - source_labels: [__meta_kubernetes_pod_node_name]
+            target_label: __host__
+
           - source_labels: [__meta_kubernetes_namespace]
             target_label: namespace
 
